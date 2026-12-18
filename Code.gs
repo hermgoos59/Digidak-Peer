@@ -27,7 +27,7 @@ function doGet(e) {
   const tz = SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone();
   const waarden = blad_().getDataRange().getValues().map(function (rij) {
     return rij.map(function (v) {
-      if (isDatum_(v)) return Utilities.formatDate(new Date(v.getTime()), tz, 'yyyy-MM-dd');
+      if (isDatum_(v)) return Utilities.formatDate(new Date(v.getTime()), tz, 'dd-MM-yyyy');
       return (v === null || v === undefined) ? '' : String(v);
     });
   });
@@ -58,7 +58,7 @@ function doPost(e) {
       blad.getRange(2, 6, rijen.length, 1).setNumberFormat('dd-mm-yyyy');
       const data = rijen.map(function (r) {
         const kopie = r.slice();
-        kopie[5] = r[5] ? Utilities.parseDate(r[5], tz, 'yyyy-MM-dd') : '';
+        kopie[5] = r[5] ? Utilities.parseDate(r[5], tz, 'dd-MM-yyyy') : '';
         return kopie;
       });
       blad.getRange(2, 1, data.length, n).setValues(data);
