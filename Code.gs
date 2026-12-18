@@ -1,5 +1,5 @@
 // ===== STAP 1: kies hier je eigen wachtwoord (hetzelfde vul je straks in de app in) =====
-const WACHTWOORD = 'kies-hier-een-wachtwoord';
+const WACHTWOORD = 'D1g1d@k!3990';
 // ========================================================================================
 
 const KOLOMMEN = ['Voornaam', 'Naam', 'GSM', 'Telefoon', 'Email', 'Geboortedatum',
