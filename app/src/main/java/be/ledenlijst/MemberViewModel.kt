@@ -1,4 +1,4 @@
-package be.digidakpeer
+package be.ledenlijst
 
 import android.app.Application
 import android.net.Uri
