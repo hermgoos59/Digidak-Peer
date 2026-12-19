@@ -1,4 +1,4 @@
-package be.ledenlijst
+package be.digidakpeer
 
 import android.app.Application
 import android.net.Uri
@@ -380,7 +380,8 @@ fun parseDate(s: String): String {
     val t = s.trim().substringBefore('T').substringBefore(' ')
     if (t.isEmpty()) return ""
     for (f in listOf("d/M/yyyy", "d-M-yyyy", "d.M.yyyy", "yyyy-M-d", "yyyy/M/d")) {
-        runCatching { return LocalDate.parse(t, DateTimeFormatter.ofPattern(f)).toString() }
+        val d = runCatching { LocalDate.parse(t, DateTimeFormatter.ofPattern(f)) }.getOrNull()
+        if (d != null && d.year in 1900..2100) return d.toString() // onzinnige jaartallen worden genegeerd
     }
     return ""
 }
